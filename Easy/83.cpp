@@ -29,18 +29,23 @@ public:
 
     ListNode *deleteDuplicates(ListNode *head)
     {
+        if (!head)
+            return nullptr;
+
         ListNode *curr = head;
-        while (curr && curr->next)
+        ListNode *temp = head->next;
+
+        while (curr->next)
         {
-            if (curr->next->val == curr->val)
+            if (curr->val == temp->val)
             {
-                ListNode *duplicate = curr->next;
-                curr->next = duplicate->next;
-                delete duplicate;
+                temp = temp->next;
+                curr->next = temp;
             }
             else
             {
                 curr = curr->next;
+                temp = curr->next;
             }
         }
         return head;
