@@ -1,47 +1,52 @@
-/**
- * Definition for singly-linked list.
- * struct ListNode {
- *     int val;
- *     ListNode *next;
- *     ListNode() : val(0), next(nullptr) {}
- *     ListNode(int x) : val(x), next(nullptr) {}
- *     ListNode(int x, ListNode *next) : val(x), next(next) {}
- * };
- */
+struct ListNode
+{
+    int val;
+    ListNode *next;
+    ListNode() : val(0), next(nullptr) {}
+    ListNode(int x) : val(x), next(nullptr) {}
+    ListNode(int x, ListNode *next) : val(x), next(next) {}
+};
+
 class Solution
 {
 public:
     bool isPalindrome(ListNode *head)
     {
-        if (!head || !head->next)
+        if (!head)
             return true;
+        ListNode *curr = head;
+        int length = 0;
 
-        stack<int> s;
-        int count = 0;
-        ListNode *temp = head;
-        while (temp)
+        while (curr)
         {
-            count++;
-            temp = temp->next;
+            curr = curr->next;
+            length++;
         }
 
-        temp = head;
-
-        for (int i = 0; i < (count) / 2; i++)
+        int *arr = new int[length];
+        curr = head;
+        int i = 0;
+        while (curr)
         {
-            s.push(temp->val);
-            temp = temp->next;
+            *(arr + i) = curr->val;
+            curr = curr->next;
+            i++;
         }
 
-        if (count % 2 != 0)
-            temp = temp->next;
-        while (temp && !s.empty())
+        int left = 0;
+        int right = length - 1;
+
+        while (left < right)
         {
-            if (s.top() != temp->val)
+            if (*(arr + left) != *(arr + right))
+            {
                 return false;
-            s.pop();
-            temp = temp->next;
+            }
+            left++;
+            right--;
         }
-        return s.empty();
+
+        delete[] arr;
+        return true;
     }
 };
